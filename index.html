@@ -285,7 +285,7 @@
 
 <nav id="nav">
   <div class="logo">
-    <img src="data:image/png;base64,__BASE64_DATA_REMOVED__" alt="SKIVTAS logo" style="height:38px; width:auto; display:block; flex-shrink:0;">
+    <img src="images/logo/logo.png" alt="SKIVTAS logo" style="height:38px; width:auto; display:block; flex-shrink:0;">
     <span class="logo-text">SKIVTAS<br><small>NYALKARAN WINDOW ARTS PVT.LTD.</small></span>
   </div>
   <ul>
@@ -306,8 +306,7 @@
 <section id="living-preview" style="background:#14171b; padding:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
   <div id="scrub-pin-wrap" style="position:relative; height:100vh; height:100svh;">
     <div id="scrub-pin" style="position:relative; height:100%; overflow:hidden; background:#000;">
-      <video id="heroVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture poster="data:image/jpeg;base64,__BASE64_DATA_REMOVED__" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;"></video>
-      <script type="text/plain" id="hero-b64">__BASE64_VIDEO_REMOVED__</script>
+      <video id="heroVideo" src="videos/hero-video.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture poster="images/posters/hero-video-poster.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;"></video>
       <div id="flyShade"></div>
       <div id="flyName">
         <h2 class="hero-name display" aria-label="NYALKARAN WINDOW ARTS PVT.LTD.">
@@ -365,7 +364,7 @@
   <div class="wrap">
     <div class="proj-reel">
       <div class="reel-frame">
-        <video id="projReel" poster="data:image/jpeg;base64,__BASE64_DATA_REMOVED__" muted loop playsinline preload="none" controls controlsList="nodownload" aria-label="Villa showreel with SKIVTAS sliding windows"></video>
+        <video id="projReel" poster="images/posters/project-reel-poster.jpg" muted loop playsinline preload="none" controls controlsList="nodownload" aria-label="Villa showreel with SKIVTAS sliding windows"></video>
         <div class="reel-badge mono">Villa Showreel</div>
       </div>
       <div class="reel-cap mono"><span>Aerial &rarr; Exterior &rarr; Living space &rarr; Sliding glass close-up</span><span>0:31</span></div>
@@ -441,26 +440,26 @@
 <script>
 (function(){
   const photoItems = [
-    {room:'Bedroom', finish:'2-Track Sliding Window', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Living Room', finish:'Balcony Sliding Door', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Living Room', finish:'Balcony View', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Bedroom', finish:'Multi-Panel City View', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Office', finish:'Glass Partition & Door', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Bedroom', finish:'Casement Window', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Living Room', finish:'Garden Sliding Doors', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Banquet Hall', finish:'Folding Partition', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Bathroom', finish:'Louvre Window', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Living Room', finish:'Corner Sliding Doors', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Dining Room', finish:'Open Casement Window', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
+    {room:'Bedroom', finish:'2-Track Sliding Window', src:"images/gallery-1/01-bedroom-2-track-sliding-window.jpg"},
+    {room:'Living Room', finish:'Balcony Sliding Door', src:"images/gallery-1/02-living-room-balcony-sliding-door.jpg"},
+    {room:'Living Room', finish:'Balcony View', src:"images/gallery-1/03-living-room-balcony-view.jpg"},
+    {room:'Bedroom', finish:'Multi-Panel City View', src:"images/gallery-1/04-bedroom-multi-panel-city-view.jpg"},
+    {room:'Office', finish:'Glass Partition & Door', src:"images/gallery-1/05-office-glass-partition-door.jpg"},
+    {room:'Bedroom', finish:'Casement Window', src:"images/gallery-1/06-bedroom-casement-window.jpg"},
+    {room:'Living Room', finish:'Garden Sliding Doors', src:"images/gallery-1/07-living-room-garden-sliding-doors.jpg"},
+    {room:'Banquet Hall', finish:'Folding Partition', src:"images/gallery-1/08-banquet-hall-folding-partition.jpg"},
+    {room:'Bathroom', finish:'Louvre Window', src:"images/gallery-1/09-bathroom-louvre-window.jpg"},
+    {room:'Living Room', finish:'Corner Sliding Doors', src:"images/gallery-1/10-living-room-corner-sliding-doors.jpg"},
+    {room:'Dining Room', finish:'Open Casement Window', src:"images/gallery-1/11-dining-room-open-casement-window.jpg"},
   ];
   const photoItems2 = [
-    {room:'Bedroom', finish:'Sliding Window', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Living Room', finish:'Panoramic Sliding Door', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Living Room', finish:'Balcony Sliding Door', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Kitchen', finish:'Awning Window', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Living Room', finish:'Garden Sliding Door', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Banquet Hall', finish:'Folding Doors', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
-    {room:'Ventilation', finish:'Louvre & Exhaust Fan', src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__"},
+    {room:'Bedroom', finish:'Sliding Window', src:"images/gallery-2/01-bedroom-sliding-window.jpg"},
+    {room:'Living Room', finish:'Panoramic Sliding Door', src:"images/gallery-2/02-living-room-panoramic-sliding-door.jpg"},
+    {room:'Living Room', finish:'Balcony Sliding Door', src:"images/gallery-2/03-living-room-balcony-sliding-door.jpg"},
+    {room:'Kitchen', finish:'Awning Window', src:"images/gallery-2/04-kitchen-awning-window.jpg"},
+    {room:'Living Room', finish:'Garden Sliding Door', src:"images/gallery-2/05-living-room-garden-sliding-door.jpg"},
+    {room:'Banquet Hall', finish:'Folding Doors', src:"images/gallery-2/06-banquet-hall-folding-doors.jpg"},
+    {room:'Ventilation', finish:'Louvre & Exhaust Fan', src:"images/gallery-2/07-ventilation-louvre-exhaust-fan.jpg"},
   ];
   const illustrativeItems = [
     ['Kitchen','Sky Blue','160deg,#4bb3e6,#2f9fd9'],
@@ -616,18 +615,18 @@
      category must be one of: Villa / Mansion / Bungalow
      ============================================================ */
   const PROJECT_IMAGES = [
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Modern Villa — Ahmedabad", detail:"2-Track Sliding · Clear Float Glass", category:"Villa"},
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Luxury Bungalow — Gandhinagar", detail:"3-Track Sliding · Double-Glazed (DGU)", category:"Bungalow"},
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Riverside Mansion — Surat", detail:"Slim Sliding · Bronze Tinted", category:"Mansion"},
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Poolside Glass Villa — Rajkot", detail:"Slim Sliding · Clear Float Glass", category:"Villa"},
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Garden Court Bungalow — Gandhinagar", detail:"3-Track Sliding · Clear Float Glass", category:"Bungalow"},
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Palm Court Mansion — Surat", detail:"Slim Sliding · Double-Glazed (DGU)", category:"Mansion"},
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Palm Grove Villa — Surat", detail:"Slim Sliding · Bronze Tinted", category:"Villa"},
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Zen Courtyard Bungalow — Vadodara", detail:"Fixed + Casement · Clear Float Glass", category:"Bungalow"},
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Blue Hour Mansion — Ahmedabad", detail:"Slim Sliding · Double-Glazed (DGU)", category:"Mansion"},
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Sunset Lounge Villa — Surat", detail:"Slim Sliding · Clear Float Glass", category:"Villa"},
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Reflection Court Bungalow — Rajkot", detail:"3-Track Sliding · Clear Float Glass", category:"Bungalow"},
-    {src:"data:image/jpeg;base64,__BASE64_DATA_REMOVED__", title:"Grand Hall Mansion — Vadodara", detail:"Slim Sliding · Floor-to-Ceiling Glass", category:"Mansion"}
+    {src:"images/projects/01-modern-villa-ahmedabad.jpg", title:"Modern Villa — Ahmedabad", detail:"2-Track Sliding · Clear Float Glass", category:"Villa"},
+    {src:"images/projects/02-luxury-bungalow-gandhinagar.jpg", title:"Luxury Bungalow — Gandhinagar", detail:"3-Track Sliding · Double-Glazed (DGU)", category:"Bungalow"},
+    {src:"images/projects/03-riverside-mansion-surat.jpg", title:"Riverside Mansion — Surat", detail:"Slim Sliding · Bronze Tinted", category:"Mansion"},
+    {src:"images/projects/04-poolside-glass-villa-rajkot.jpg", title:"Poolside Glass Villa — Rajkot", detail:"Slim Sliding · Clear Float Glass", category:"Villa"},
+    {src:"images/projects/05-garden-court-bungalow-gandhinagar.jpg", title:"Garden Court Bungalow — Gandhinagar", detail:"3-Track Sliding · Clear Float Glass", category:"Bungalow"},
+    {src:"images/projects/06-palm-court-mansion-surat.jpg", title:"Palm Court Mansion — Surat", detail:"Slim Sliding · Double-Glazed (DGU)", category:"Mansion"},
+    {src:"images/projects/07-palm-grove-villa-surat.jpg", title:"Palm Grove Villa — Surat", detail:"Slim Sliding · Bronze Tinted", category:"Villa"},
+    {src:"images/projects/08-zen-courtyard-bungalow-vadodara.jpg", title:"Zen Courtyard Bungalow — Vadodara", detail:"Fixed + Casement · Clear Float Glass", category:"Bungalow"},
+    {src:"images/projects/09-blue-hour-mansion-ahmedabad.jpg", title:"Blue Hour Mansion — Ahmedabad", detail:"Slim Sliding · Double-Glazed (DGU)", category:"Mansion"},
+    {src:"images/projects/10-sunset-lounge-villa-surat.jpg", title:"Sunset Lounge Villa — Surat", detail:"Slim Sliding · Clear Float Glass", category:"Villa"},
+    {src:"images/projects/11-reflection-court-bungalow-rajkot.jpg", title:"Reflection Court Bungalow — Rajkot", detail:"3-Track Sliding · Clear Float Glass", category:"Bungalow"},
+    {src:"images/projects/12-grand-hall-mansion-vadodara.jpg", title:"Grand Hall Mansion — Vadodara", detail:"Slim Sliding · Floor-to-Ceiling Glass", category:"Mansion"}
   ];
 
   const grid = document.getElementById('projGrid');
@@ -763,22 +762,14 @@
   }, {passive:true});
 })();
 </script>
-
-<script type="text/plain" id="reel-b64">__BASE64_VIDEO_REMOVED__</script>
 <script>
 (function(){
-  const v = document.getElementById('projReel'), store = document.getElementById('reel-b64');
-  if(!v || !store) return;
-  let loaded = false, url = null;
+  const v = document.getElementById('projReel');
+  if(!v) return;
+  let loaded = false;
   function load(){
     if(loaded) return; loaded = true;
-    const b64 = store.textContent.trim();
-    try{
-      const bin = atob(b64), arr = new Uint8Array(bin.length);
-      for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
-      url = URL.createObjectURL(new Blob([arr], {type:'video/mp4'}));
-      v.src = url;
-    }catch(e){ v.src = 'data:video/mp4;base64,' + b64; }
+    v.src = 'videos/project-reel.mp4';
     v.load();
   }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -997,14 +988,9 @@
 
 <script>
 (function(){
-  const vid=document.getElementById('heroVideo'), src=document.getElementById('hero-b64');
-  if(!vid||!src) return;
-  try{
-    const bin=atob(src.textContent.trim()), u8=new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
-    vid.src=URL.createObjectURL(new Blob([u8],{type:'video/mp4'}));
-    src.remove();
-  }catch(e){ console.error('hero video',e); return; }
+  const vid=document.getElementById('heroVideo');
+  if(!vid) return;
+  if(!vid.getAttribute('src')) vid.src='videos/hero-video.mp4';
   vid.muted=true; vid.defaultMuted=true; vid.loop=true; vid.playsInline=true;
   function go(){ const p=vid.play(); if(p&&p.catch) p.catch(()=>{}); }
   vid.addEventListener('canplay',go); vid.addEventListener('loadeddata',go);
@@ -1033,7 +1019,7 @@
 </style>
 <script>
 (function(){
-  const IMGS = ["data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__", "data:image/jpeg;base64,__BASE64_DATA_REMOVED__"];
+  const IMGS = ["images/3d-ring/ring-01.jpg", "images/3d-ring/ring-02.jpg", "images/3d-ring/ring-03.jpg", "images/3d-ring/ring-04.jpg", "images/3d-ring/ring-05.jpg", "images/3d-ring/ring-06.jpg", "images/3d-ring/ring-07.jpg", "images/3d-ring/ring-08.jpg", "images/3d-ring/ring-09.jpg", "images/3d-ring/ring-10.jpg", "images/3d-ring/ring-11.jpg", "images/3d-ring/ring-12.jpg", "images/3d-ring/ring-13.jpg", "images/3d-ring/ring-14.jpg", "images/3d-ring/ring-15.jpg", "images/3d-ring/ring-16.jpg", "images/3d-ring/ring-17.jpg"];
   const stage=document.getElementById('tnStage'), ring=document.getElementById('tnRing'), scene=stage&&stage.querySelector('.tn-scene');
   if(!stage||!ring) return;
   const N=IMGS.length, W=480, H=320, STEP=360/N, R=Math.round((N*(W+36))/(2*Math.PI)), CAM=Math.round(R*0.42);
