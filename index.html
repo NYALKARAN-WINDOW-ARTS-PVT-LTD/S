@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>NYALKARAN WINDOW ARTS PVT.LTD. — 2-Track Sliding Window Systems</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -264,6 +266,125 @@
   @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
 
 
+</style>
+<style>
+  /* ===== Hero name after intro: NYALKARAN big + light orange, lower line original colour ===== */
+  #flyName{align-items:flex-start; justify-content:center; text-align:left;}
+  #flyName .hero-name{align-items:flex-start;}
+  #flyName .hl1{font-size:clamp(38px,8.6vw,124px); color:#ffbe85; text-shadow:0 6px 40px rgba(255,160,80,0.28);}
+  #flyName .hl2{font-size:clamp(13px,2.8vw,40px); color:#8ec5e8; letter-spacing:.1em; margin-top:.35em;}
+  @media (max-width:760px){
+    #flyName .hl1{font-size:clamp(32px,11.5vw,56px);}
+    #flyName .hl2{font-size:clamp(11px,3.8vw,18px); letter-spacing:.06em;}
+  }
+
+  /* ===== Smoky blue + black + dark blue, light/dark sections, tiny orange ===== */
+  :root{
+    --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F6F9FB; --line:#D3DCE2;
+    --al-1:#1C252C; --al-2:#52606D; --al-3:#8794A0;
+    --bronze:#4A6572; --bronze-dim:#8FA3AE;
+    --text:#1C252C; --text-dim:#52606D;
+    --btn-inv:#FFFFFF; --glowc:rgba(74,101,114,.16); --ok:#1F7A45; --orange:#E08A3C;
+  }
+  html, body{background:#EEF2F5 !important; color:#1C252C;}
+
+  /* DARK parts: black / dark blue, light text */
+  #nav, #splash, #living-preview, #components, #glass, #installation, #gallery, #contact, footer,
+  .proj-lightbox, .gal-tile .cap, .proj-overlay, .reel-badge{
+    --bg:#13202B; --panel:#1A2A37; --panel-2:#21323F; --line:#2B3E4D;
+    --al-1:#F2F6F8; --al-2:#B7C6D0; --al-3:#7F95A4;
+    --bronze:#8FB0C4; --bronze-dim:#4A6572;
+    --text:#F2F6F8; --text-dim:#A5B5C0;
+    --btn-inv:#0E151B; --glowc:rgba(143,176,196,.22); --ok:#7FD1A0;
+  }
+  /* LIGHT parts: smoky off-white */
+  #features, #showreel, #profiles, #projects, #tunnel{
+    --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F6F9FB; --line:#D3DCE2;
+    --al-1:#1C252C; --al-2:#52606D; --al-3:#8794A0;
+    --bronze:#4A6572; --bronze-dim:#8FA3AE;
+    --text:#1C252C; --text-dim:#52606D;
+    --btn-inv:#FFFFFF; --glowc:rgba(74,101,114,.16); --ok:#1F7A45;
+  }
+  /* alternate section backgrounds: dark, light, dark, light ... */
+  #living-preview{background:#0E151B !important;}
+  #features{background:#EEF2F5;}
+  #components{background:#13202B;}
+  #showreel{background:#E6ECF0;}
+  #glass{background:#0E161D;}
+  #profiles{background:#EEF2F5;}
+  #installation{background:#13202B;}
+  #tunnel{background:#F6F9FB;}
+  #gallery{background:#0E161D;}
+  #projects{background:#E6ECF0;}
+  #contact{background:#13202B;}
+  footer{background:#0A1117; border-top:1px solid #2B3E4D; color:#A5B5C0;}
+  #nav, #nav.scrolled{background:#0E151B !important; border-bottom:1px solid #2B3E4D;}
+  #nav .logo, #nav .logo-text{color:#FFFFFF;}
+  .navToggle{color:#FFFFFF;}
+
+  /* cards follow the section theme */
+  .feat-card, .comp-card, .step-num{background:var(--panel);}
+  .swatch-card, form input, form select, form textarea{background:var(--panel); border-color:var(--line);}
+  .feat-grid, .comp-grid{background:var(--line);}
+
+  /* buttons */
+  .btn{border-color:var(--bronze); color:var(--al-1); background:transparent;}
+  .btn:hover{background:var(--al-1); border-color:var(--al-1); color:var(--btn-inv);}
+  .btn.primary{background:var(--bronze); border-color:var(--bronze); color:var(--btn-inv);}
+  .btn.primary:hover{background:var(--al-1); border-color:var(--al-1); color:var(--btn-inv);}
+  .pl-btn:hover{background:#FFFFFF; color:#0E151B;}
+  #formMsg{color:var(--ok);}
+  ::selection{background:#4A6572; color:#FFFFFF;}
+
+  /* orange: only tiny touches */
+  .eyebrow::before{background:var(--orange);}
+  #page-progress{background:var(--orange) !important;}
+
+</style>
+<style>
+  #winBox{display:flex; flex-direction:column; gap:12px;}
+  #winBox .btn{align-self:flex-start;}
+  #winList{list-style:none; display:flex; flex-direction:column; gap:8px;}
+  #winList li{display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--line); padding:10px 14px; font-size:13.5px; color:var(--al-1);}
+  #winList li button{background:none; border:none; color:#b3541e; font-size:12px; cursor:pointer; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.06em;}
+</style>
+<style>
+  body{-webkit-user-select:none; user-select:none; -webkit-touch-callout:none;}
+  input, textarea, select{-webkit-user-select:text; user-select:text;}
+  img, video{-webkit-user-drag:none; user-drag:none;}
+</style>
+<style>
+  /* ===== smoky finish: soft haze backgrounds + frosted smoky glass cards ===== */
+  #features, #showreel, #profiles, #projects{
+    background:
+      radial-gradient(900px 520px at 10% 0%, rgba(74,101,114,.16), transparent 62%),
+      radial-gradient(800px 520px at 92% 100%, rgba(143,176,196,.30), transparent 60%),
+      linear-gradient(180deg,#EDF1F4 0%,#DDE5EA 100%);}
+  #tunnel{background:
+      radial-gradient(900px 520px at 50% 0%, rgba(143,176,196,.22), transparent 62%),
+      linear-gradient(180deg,#F1F5F7 0%,#E4EBEF 100%);}
+  #components, #glass, #installation, #gallery, #contact{
+    background:
+      radial-gradient(900px 520px at 85% 0%, rgba(143,176,196,.16), transparent 62%),
+      radial-gradient(800px 560px at 5% 100%, rgba(74,101,114,.28), transparent 62%),
+      linear-gradient(180deg,#14212C 0%,#0D161E 100%);}
+  footer{background:linear-gradient(180deg,#0D161E,#070C11);}
+  section, footer, #nav, #splash{color:var(--text);}
+
+  .feat-grid, .comp-grid{background:transparent; border:none; gap:16px;}
+  .feat-card, .comp-card, .swatch-card, .contact-info .item{
+    background:rgba(255,255,255,.58); border:1px solid rgba(255,255,255,.75);
+    -webkit-backdrop-filter:blur(14px) saturate(1.15); backdrop-filter:blur(14px) saturate(1.15);
+    box-shadow:0 8px 28px rgba(28,37,44,.08);}
+  #components .comp-card, #glass .swatch-card, #installation .step-row, #gallery .gal-tile, #contact .contact-info .item{
+    background:rgba(26,42,55,.55); border:1px solid rgba(143,176,196,.22);
+    -webkit-backdrop-filter:blur(14px) saturate(1.1); backdrop-filter:blur(14px) saturate(1.1);
+    box-shadow:0 8px 28px rgba(0,0,0,.28);}
+  #installation .step-row{background:transparent; border:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none;}
+  #contact .contact-info .item{background:transparent; border:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none;}
+  form input, form select, form textarea{background:rgba(255,255,255,.60); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
+  #contact form input, #contact form select, #contact form textarea{background:rgba(26,42,55,.55); border-color:rgba(143,176,196,.28);}
+  #nav, #nav.scrolled{background:rgba(14,21,27,.78) !important; -webkit-backdrop-filter:blur(16px) saturate(1.2); backdrop-filter:blur(16px) saturate(1.2);}
 </style>
 </head>
 <body>
@@ -799,12 +920,17 @@
         <input type="hidden" name="_subject" value="New Quotation Request — Website">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" id="fHoney" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;" aria-hidden="true">
         <div><label>Name</label><input type="text" name="Name" id="fName" required placeholder="Your name"></div>
         <div><label>Phone</label><input type="tel" name="Phone" id="fPhone" required placeholder="Mobile number"></div>
         <div><label>Width</label><input type="text" name="Width" id="fWidth" placeholder="e.g. 5 ft"></div>
         <div><label>Height</label><input type="text" name="Height" id="fHeight" placeholder="e.g. 4 ft"></div>
         <div class="full"><label>Glass Type</label>
           <select name="Glass Type" id="fGlass"><option>Clear Float</option><option>Bronze Tinted</option><option>Frosted / Acid-Etched</option><option>Double-Glazed (DGU)</option></select>
+        </div>
+        <div class="full" id="winBox">
+          <button type="button" class="btn" id="addWinBtn">+ Add this window (add another)</button>
+          <ul id="winList"></ul>
         </div>
         <div class="full"><label>Message</label><textarea name="Message" id="fMsg2" placeholder="Anything else we should know"></textarea></div>
         <div class="full" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
@@ -1063,6 +1189,82 @@
   stage.addEventListener('pointerup',up); stage.addEventListener('pointercancel',up); stage.addEventListener('pointerleave',up);
   stage.addEventListener('wheel',e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){ e.preventDefault(); drot-=e.deltaX*0.08; } },{passive:false});
   fit(); addEventListener('resize',fit); requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById('quoteForm'), wa=document.getElementById('waBtn'), msg=document.getElementById('formMsg');
+  var addBtn=document.getElementById('addWinBtn'), listEl=document.getElementById('winList');
+  if(!form) return;
+  var PHONE='918866014893', MAIL='shubhamgohil0909@gmail.com';
+  var wins=[];
+  function val(id){ var e=document.getElementById(id); return e? e.value.trim() : ''; }
+  function show(t,ok){ if(!msg) return; msg.textContent=t; msg.style.display='block'; msg.style.color= ok?'#1f7a45':'#b3541e'; }
+  function label(w,i){ return 'Window '+(i+1)+': '+w.w+' x '+w.h+' - '+w.g; }
+  function render(){
+    listEl.innerHTML='';
+    wins.forEach(function(w,i){
+      var li=document.createElement('li'), sp=document.createElement('span'), rm=document.createElement('button');
+      sp.textContent=label(w,i); rm.type='button'; rm.textContent='Remove';
+      rm.addEventListener('click',function(){ wins.splice(i,1); render(); });
+      li.appendChild(sp); li.appendChild(rm); listEl.appendChild(li);
+    });
+  }
+  function current(){ var w=val('fWidth'), h=val('fHeight'); return (w||h)? {w:w||'-', h:h||'-', g:val('fGlass')} : null; }
+  function allWins(){ var l=wins.slice(), c=current(); if(c) l.push(c); return l; }
+  function winText(){ var l=allWins(); return l.length? l.map(label).join('\n') : '-'; }
+  if(addBtn) addBtn.addEventListener('click',function(){
+    if(!val('fWidth')||!val('fHeight')){ show('Add Width and Height of this window first.',false); return; }
+    wins.push({w:val('fWidth'), h:val('fHeight'), g:val('fGlass')});
+    document.getElementById('fWidth').value=''; document.getElementById('fHeight').value='';
+    render(); show('Window added. Now enter the next window.',true);
+    document.getElementById('fWidth').focus();
+  });
+  function text(){
+    return 'New Quotation Request - NYALKARAN WINDOW ARTS PVT.LTD.\nName: '+val('fName')+'\nPhone: '+val('fPhone')+
+      '\n'+winText()+'\nMessage: '+val('fMsg2');
+  }
+  if(wa) wa.addEventListener('click',function(){
+    if(!val('fName')||!val('fPhone')){ show('Please fill Name and Phone first.',false); return; }
+    window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text()),'_blank');
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.reportValidity()) return;
+    var hp=document.getElementById('fHoney'); if(hp && hp.value){ return; }
+    var nowT=Date.now(); if(window.__lastQuote && nowT-window.__lastQuote<30000){ show('Please wait a few seconds before sending again.',false); return; }
+    window.__lastQuote=nowT;
+    var btn=form.querySelector('button[type=submit]'); if(btn){ btn.disabled=true; btn.textContent='Sending...'; }
+    var data={ _subject:'New Quotation Request - Website', _template:'table', _captcha:'false',
+      Name:val('fName'), Phone:val('fPhone'), 'Total Windows':String(allWins().length), Windows:winText(), Message:val('fMsg2') };
+    fetch('https://formsubmit.co/ajax/'+MAIL,{ method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data) })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j && (j.success===true || j.success==='true')){ show("Thanks - we'll get back to you shortly.",true); form.reset(); wins=[]; render(); }
+        else { throw new Error('fail'); }
+      })
+      .catch(function(){
+        show('Could not send by email. Opening WhatsApp instead...',false);
+        window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text()),'_blank');
+      })
+      .finally(function(){ if(btn){ btn.disabled=false; btn.textContent='Request Quotation'; } });
+  });
+})();
+</script>
+<script>
+(function(){
+  function inField(t){ return t && t.closest && t.closest('input,textarea,select'); }
+  document.addEventListener('contextmenu',function(e){ if(!inField(e.target)) e.preventDefault(); });
+  document.addEventListener('selectstart',function(e){ if(!inField(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart',function(e){ e.preventDefault(); });
+  ['copy','cut'].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!inField(e.target)) e.preventDefault(); }); });
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(), c=e.ctrlKey||e.metaKey;
+    if(e.key==='F12' ||
+       (c && e.shiftKey && (k==='i'||k==='j'||k==='c'||k==='k')) ||
+       (c && (k==='u'||k==='s')) ||
+       (c && !inField(e.target) && (k==='a'||k==='c'||k==='x'))){ e.preventDefault(); e.stopPropagation(); }
+  },true);
 })();
 </script>
 </body>
