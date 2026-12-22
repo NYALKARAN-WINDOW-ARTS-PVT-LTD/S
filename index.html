@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.className+=" js";</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
@@ -393,6 +394,128 @@
   #components .section-head h2, #glass .section-head h2, #installation .section-head h2, #gallery .section-head h2, #contact .section-head h2{
     background:linear-gradient(180deg,#FFFFFF 0%,#C9D6DF 100%); -webkit-background-clip:text; background-clip:text; color:transparent;}
 </style>
+<style>
+  .glass-sub{font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--bronze); margin:54px 0 22px; padding-bottom:12px; border-bottom:1px solid var(--line); font-weight:500;}
+  .glass-sub:first-of-type{margin-top:36px;}
+  .glass-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .glass-grid.three{grid-template-columns:repeat(3,1fr);}
+  .glass-card{display:flex; flex-direction:column;}
+  .glass-img{width:100%; aspect-ratio:4/3; object-fit:cover; background:#F4F7F9; display:block;}
+  .glass-card .swatch-info{padding:14px 16px 18px;}
+  .glass-card .spec{font-size:12px; line-height:1.55; color:var(--text-dim); margin-top:6px; font-family:'Inter',sans-serif;}
+  .glass-card .spec.strong{color:var(--text); font-weight:600;}
+  .glass-card .spec.hl{color:var(--bronze);}
+  .glass-card .spec.tag{color:var(--orange); font-weight:600; letter-spacing:.04em; font-size:11.5px; margin-top:10px;}
+  @media (max-width:1000px){ .glass-grid, .glass-grid.three{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:760px){ .glass-grid, .glass-grid.three{grid-template-columns:repeat(2,1fr); gap:14px;} }
+  @media (max-width:480px){ .glass-grid.three{grid-template-columns:1fr;} }
+</style>
+<style>
+  /* ===== Glass: scroll/drag slider + More Explore drawer ===== */
+  .gx-rise{margin-top:40px;}
+  .js .gx-rise{opacity:0; transform:translateY(90px); transition:opacity .9s ease, transform 1s cubic-bezier(.22,1,.36,1);}
+  .js .gx-rise.in{opacity:1; transform:none;}
+  .gx-slider{overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; cursor:grab; scrollbar-width:none; outline:none; padding:6px 0 18px;}
+  .gx-slider::-webkit-scrollbar{display:none;}
+  .gx-slider.drag{cursor:grabbing; scroll-snap-type:none; user-select:none;}
+  .gx-track{display:flex; gap:22px; width:max-content; padding-right:30vw;}
+  .gx-slide{flex:0 0 auto; height:clamp(340px,50vh,520px); aspect-ratio:3/4; scroll-snap-align:start; border-radius:6px; overflow:hidden; background:#F4F7F9; border:1px solid rgba(143,176,196,.28); box-shadow:0 18px 50px rgba(0,0,0,.35);}
+  .gx-slide img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;}
+  .gx-hint{margin-top:14px; text-align:center; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--text-dim);}
+  .gx-more{display:flex; align-items:center; gap:10px; margin:14px auto 0; padding:14px 30px; background:transparent; color:var(--al-1); border:1px solid var(--bronze); cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.14em; text-transform:uppercase; transition:background .3s ease, color .3s ease;}
+  .gx-more:hover{background:var(--al-1); color:var(--btn-inv);}
+  .gx-more i{font-style:normal; font-size:16px; animation:gxBob 1.6s ease-in-out infinite;}
+  @keyframes gxBob{0%,100%{transform:translateY(2px);} 50%{transform:translateY(-4px);}}
+  @media (prefers-reduced-motion:reduce){ .gx-more i{animation:none;} .js .gx-rise{transition:none;} }
+
+  html.gx-lock, html.gx-lock body{overflow:hidden;}
+  .gx-drawer, .gx-detail{position:fixed; inset:0; z-index:400; visibility:hidden; pointer-events:none;
+    --bg:#13202B; --panel:#1A2A37; --line:#2B3E4D; --al-1:#F2F6F8; --text:#F2F6F8; --text-dim:#A5B5C0; --bronze:#8FB0C4; --orange:#E08A3C; color:#F2F6F8;}
+  .gx-detail{z-index:420;}
+  .gx-drawer.open, .gx-detail.open{visibility:visible; pointer-events:auto;}
+  .gx-backdrop{position:absolute; inset:0; background:rgba(6,10,14,.66); opacity:0; transition:opacity .45s ease;}
+  .gx-drawer.open .gx-backdrop, .gx-detail.open .gx-backdrop{opacity:1;}
+  .gx-sheet{position:absolute; left:0; right:0; bottom:0; height:92vh; background:linear-gradient(180deg,#14212C 0%,#0D161E 100%); border-top:1px solid #2B3E4D; border-radius:18px 18px 0 0; display:flex; flex-direction:column; transform:translateY(100%); transition:transform .65s cubic-bezier(.22,1,.36,1); box-shadow:0 -24px 60px rgba(0,0,0,.5);}
+  .gx-drawer.open .gx-sheet{transform:none;}
+  .gx-sheet-head{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px max(20px,4vw) 16px; border-bottom:1px solid #2B3E4D;}
+  .gx-sheet-eyebrow{font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:#8FB0C4;}
+  .gx-sheet-title{font-size:20px; font-weight:600; margin-top:4px;}
+  .gx-x{background:none; border:1px solid #364B55; color:#F2F6F8; width:40px; height:40px; font-size:24px; line-height:1; cursor:pointer; flex:0 0 auto; transition:background .25s ease;}
+  .gx-x:hover{background:#2B3E4D;}
+  .gx-sheet-body{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:0 max(20px,4vw) 60px; flex:1;}
+  .gx-sheet-body .glass-sub:first-child{margin-top:28px;}
+  .gx-card{display:flex; flex-direction:column; text-align:left; padding:0; background:#1A2A37; border:1px solid #2B3E4D; color:#F2F6F8; cursor:pointer; font:inherit; transition:border-color .25s ease, box-shadow .25s ease;}
+  .gx-card:hover, .gx-card:focus-visible{border-color:#8FB0C4; box-shadow:0 12px 30px rgba(0,0,0,.4); outline:none;}
+  .gx-card .swatch-info{padding:12px 14px 16px;}
+  .gx-card .swatch-info h4{font-size:14px; font-weight:600; color:#F2F6F8;}
+  .gx-dcard{position:absolute; left:50%; top:50%; width:min(920px,92vw); max-height:90vh; overflow:auto; transform:translate(-50%,-46%) scale(.96); opacity:0; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .4s ease; background:#13202B; border:1px solid #2B3E4D; display:grid; grid-template-columns:1.1fr 1fr; box-shadow:0 30px 80px rgba(0,0,0,.55);}
+  .gx-detail.open .gx-dcard{transform:translate(-50%,-50%) scale(1); opacity:1;}
+  .gx-dcard .gx-x{position:absolute; right:12px; top:12px; z-index:2; background:rgba(14,21,27,.7);}
+  .gx-dcard img{width:100%; height:100%; min-height:260px; object-fit:cover; background:#F4F7F9; display:block;}
+  .gx-dinfo{padding:34px 30px; display:flex; flex-direction:column; justify-content:center; gap:4px;}
+  .gx-dinfo h3{font-size:26px; font-weight:700; margin-bottom:10px; color:#FFFFFF;}
+  .gx-dhead{font-weight:600; color:#FFFFFF; margin-bottom:8px;}
+  .gx-dline{font-size:14px; line-height:1.6; color:#B7C6D0; margin-top:6px;}
+  .gx-dtag{font-size:12.5px; font-weight:600; letter-spacing:.05em; color:#E08A3C; margin-top:14px;}
+  .gx-dinfo .btn{align-self:flex-start; margin-top:26px;}
+  @media (max-width:760px){
+    .gx-dcard{grid-template-columns:1fr;}
+    .gx-dcard img{height:auto; aspect-ratio:4/3;}
+    .gx-dinfo{padding:22px 20px 26px;}
+    .gx-sheet{height:94vh;}
+    .gx-slide{height:clamp(340px,58vh,520px);}
+  }
+</style>
+<style>
+  .gx-tools{display:flex; align-items:center; gap:12px;}
+  .gx-seg{display:flex; border:1px solid #364B55;}
+  .gx-seg button{background:none; border:none; color:#B7C6D0; padding:9px 16px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer;}
+  .gx-seg button.on{background:#8FB0C4; color:#0E151B;}
+  .gxr-pane[hidden]{display:none;}
+  .gxr-stage{position:relative; height:min(62vh,560px); perspective:1500px; overflow:hidden; cursor:grab; touch-action:pan-y; margin:10px -4vw 0;}
+  .gxr-stage:active{cursor:grabbing;}
+  .gxr-ring{position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; transform-origin:50% 50%;}
+  .gxr-card{position:absolute; left:0; top:0; background:#1A2A37; border:1px solid #2B3E4D; backface-visibility:hidden; -webkit-backface-visibility:hidden; box-shadow:0 14px 40px rgba(0,0,0,.45); overflow:hidden;}
+  .gxr-card img{width:100%; height:225px; object-fit:cover; display:block; background:#F4F7F9; pointer-events:none; -webkit-user-drag:none;}
+  .gxr-name{height:44px; display:flex; align-items:center; padding:0 14px; font-size:13.5px; font-weight:600; color:#F2F6F8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .gxr-label{text-align:center; margin-top:14px; font-size:20px; font-weight:600; color:#FFFFFF; min-height:30px;}
+  .gxr-hint{text-align:center; margin-top:6px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#8FA3AE;}
+  @media (max-width:760px){ .gx-sheet-title{font-size:16px;} .gx-seg button{padding:8px 11px;} .gxr-stage{height:min(54vh,460px);} }
+</style>
+<style>
+  /* More Explore panel: light, like the tunnel gallery */
+  .gx-drawer{--bronze:#4A6572; --line:#D3DCE2; --text:#1C252C; --text-dim:#52606D; --al-1:#1C252C; --bg:#EEF2F5; --panel:#FFFFFF; color:#1C252C;}
+  .gx-sheet{background:radial-gradient(ellipse at 50% 45%, #FFFFFF 0%, #F4F6F5 58%, #E7EBEA 100%); border-top:1px solid #D3DCE2; box-shadow:0 -24px 60px rgba(0,0,0,.35);}
+  .gx-sheet-head{border-bottom:1px solid #D9E0E5;}
+  .gx-sheet-eyebrow{color:#4A6572;}
+  .gx-sheet-title{color:#1C252C;}
+  .gx-sheet .gx-x{border-color:#C3CED6; color:#1C252C; background:transparent;}
+  .gx-sheet .gx-x:hover{background:#E4EBEF;}
+  .gx-seg{border-color:#C3CED6;}
+  .gx-seg button{color:#52606D;}
+  .gx-seg button.on{background:#1C252C; color:#FFFFFF;}
+  .gx-card{background:#FFFFFF; border:1px solid #D3DCE2; color:#1C252C;}
+  .gx-card:hover, .gx-card:focus-visible{border-color:#4A6572; box-shadow:0 12px 30px rgba(28,37,44,.18);}
+  .gx-card .swatch-info h4{color:#1C252C;}
+  .gxr-stage{height:min(66vh,620px); margin:0 -4vw; cursor:grab; touch-action:pan-y; overflow:hidden; position:relative; user-select:none; -webkit-user-select:none;}
+  .gxr-stage.drag{cursor:grabbing;}
+  .gxr-scene{position:absolute; inset:0; perspective:900px; perspective-origin:50% 50%; transform-origin:50% 50%;}
+  .gxr-ring{position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; will-change:transform;}
+  .gxr-card{position:absolute; left:0; top:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:22px; overflow:hidden; background:#E8ECEE; border:none; box-shadow:0 0 0 1px rgba(30,45,70,.10), 0 18px 40px rgba(28,37,44,.12); will-change:transform,opacity;}
+  .gxr-card img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; -webkit-user-drag:none;}
+  .gxr-foot{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0 0; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:#52606D;}
+  .gxr-foot b{font-size:20px; letter-spacing:0; text-transform:none; font-weight:600; color:#1C252C; text-align:center; flex:1;}
+  @media (max-width:760px){ .gxr-foot{flex-wrap:wrap; justify-content:center;} .gxr-foot b{order:-1; flex-basis:100%; font-size:17px;} .gxr-stage{height:min(54vh,460px);} }
+</style>
+<style>
+  .gx-slide.wide{aspect-ratio:4/3;}
+  #profiles .gx-slide{border-color:#D3DCE2; box-shadow:0 18px 50px rgba(28,37,44,.16);}
+  #profiles .gx-hint{color:#52606D;}
+  @media (max-width:760px){ .gx-slide.wide{height:auto; width:84vw;} }
+</style>
+<style>
+  #fxSlider .gx-track{padding-right:0; margin:0 auto;}
+</style>
 </head>
 <body>
 <div id="splash">
@@ -506,11 +629,15 @@
       <div class="eyebrow">Glass Options</div>
       <h2>Choose the light you want.</h2>
     </div>
-    <div class="swatch-grid">
-      <div class="swatch-card"><div class="swatch-visual" style="background:linear-gradient(135deg,#dff3f7,#a9d9e2 60%,#7fc4d1);"></div><div class="swatch-info"><h4>Clear Float</h4><p>5MM / MAX CLARITY</p></div></div>
-      <div class="swatch-card"><div class="swatch-visual" style="background:linear-gradient(135deg,#5a4a38,#8a6f4f 60%,#c0955f);"></div><div class="swatch-info"><h4>Bronze Tinted</h4><p>5MM / SOLAR CONTROL</p></div></div>
-      <div class="swatch-card"><div class="swatch-visual" style="background:repeating-linear-gradient(115deg,#c7ccd0 0 6px,#e7eaec 6px 12px);"></div><div class="swatch-info"><h4>Frosted / Acid-Etched</h4><p>5MM / PRIVACY</p></div></div>
-      <div class="swatch-card"><div class="swatch-visual" style="background:linear-gradient(135deg,#20242a,#3a4048 50%,#5a6068);"></div><div class="swatch-info"><h4>Double-Glazed (DGU)</h4><p>5+12A+5MM / ACOUSTIC &amp; THERMAL</p></div></div>
+    <div class="gx-rise" id="gxRise">
+      <div class="gx-slider" id="gxSlider" tabindex="0" aria-label="Glass series - scroll or drag to explore">
+        <div class="gx-track">
+          <figure class="gx-slide"><img src="glass-poster-hd.jpg" alt="HD Architectural Glass Series - Blue, Green, Bronze, Grey" draggable="false" loading="lazy" decoding="async"></figure>
+          <figure class="gx-slide"><img src="glass-poster-performance.jpg" alt="High Performance Architectural Glass Series - DGU, Toughened, Laminated" draggable="false" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+      <div class="gx-hint">Scroll or drag to explore</div>
+      <button type="button" class="gx-more" id="gxMore" aria-haspopup="dialog" aria-controls="gxDrawer"><span>More Explore</span><i aria-hidden="true">&uarr;</i></button>
     </div>
   </div>
 </section>
@@ -521,11 +648,14 @@
       <div class="eyebrow">Aluminium Profile Options</div>
       <h2>Sections &amp; finishes.</h2>
     </div>
-    <div class="swatch-grid">
-      <div class="swatch-card"><div class="swatch-visual" style="background:linear-gradient(160deg,#e9ebee,#9aa0a8 55%,#6b7178);"></div><div class="swatch-info"><h4>27×65mm 2-Track</h4><p>STANDARD DOMESTIC SERIES</p></div></div>
-      <div class="swatch-card"><div class="swatch-visual" style="background:linear-gradient(160deg,#f1f2f4,#c3c7cb 55%,#9aa0a8);"></div><div class="swatch-info"><h4>Satin Silver</h4><p>NATURAL ANODIZED</p></div></div>
-      <div class="swatch-card"><div class="swatch-visual" style="background:linear-gradient(160deg,#5fc0ea,#2f9fd9 55%,#1f6f99);"></div><div class="swatch-info"><h4>Sky Blue</h4><p>POWDER-COATED · SIGNATURE FINISH</p></div></div>
-      <div class="swatch-card"><div class="swatch-visual" style="background:linear-gradient(160deg,#2a2c30,#1a1c1f 55%,#0e0f11);"></div><div class="swatch-info"><h4>Matte Black</h4><p>POWDER-COATED</p></div></div>
+    <div class="gx-rise" id="fxRise">
+      <div class="gx-slider" id="fxSlider" tabindex="0" aria-label="Aluminium finishes - scroll or drag to explore">
+        <div class="gx-track">
+          <figure class="gx-slide wide"><img src="finish-poster.jpg" alt="Anodized grey coating swatches - architectural aluminium finish samples" draggable="false" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+      <div class="gx-hint">Scroll or drag to explore</div>
+      <button type="button" class="gx-more" id="fxMore" aria-haspopup="dialog" aria-controls="gxDrawer"><span>More Explore</span><i aria-hidden="true">&uarr;</i></button>
     </div>
   </div>
 </section>
@@ -933,7 +1063,10 @@
         <div><label>Width</label><input type="text" name="Width" id="fWidth" placeholder="e.g. 5 ft"></div>
         <div><label>Height</label><input type="text" name="Height" id="fHeight" placeholder="e.g. 4 ft"></div>
         <div class="full"><label>Glass Type</label>
-          <select name="Glass Type" id="fGlass"><option>Clear Float</option><option>Bronze Tinted</option><option>Frosted / Acid-Etched</option><option>Double-Glazed (DGU)</option></select>
+          <select name="Glass Type" id="fGlass"><option>Clear Glass</option><option>Optimystic Grey Tinted</option><option>Optimystic Bronze Tinted</option><option>Optimystic True Blue Tinted</option><option>Optimystic Reflecta Gold</option><option>Optimystic Reflecta Ocean Blue</option><option>Optimystic Reflecta Mozaic</option><option>Fluted Glass</option><option>HD Blue</option><option>HD Green</option><option>HD Bronze</option><option>HD Grey</option><option>Sun Ban Forest Green</option><option>Sun Ban Sapphire Blue</option><option>Sun Ban Topaz Brown</option><option>Sun Ban Black Diamond</option><option>Double Glazed Unit (DGU)</option><option>Toughened Glass</option><option>Laminated Glass</option></select>
+        </div>
+        <div class="full"><label>Finish / Colour</label>
+          <select name="Finish" id="fColor"><option>Not sure yet</option><option>Pure White</option><option>Off White</option><option>Silver Matt</option><option>Metallic Silver</option><option>Cool Grey</option><option>Light Anodized</option><option>Pebble Grey</option><option>Sand Grey</option><option>Champagne Grey</option><option>Warm Taupe</option><option>Medium Grey</option><option>Brushed Grey</option><option>Anodized Grey 01</option><option>Anodized Grey 02</option><option>Slate Grey</option><option>Steel Grey</option><option>Bronze Grey</option><option>Graphite</option><option>Charcoal Sand</option><option>Dark Slate</option><option>Anthracite</option><option>Deep Charcoal</option><option>Jet Black</option><option>Gloss Black</option></select>
         </div>
         <div class="full" id="winBox">
           <button type="button" class="btn" id="addWinBtn">+ Add this window (add another)</button>
@@ -1159,7 +1292,7 @@
   const cards=IMGS.map((src,i)=>{
     const d=document.createElement('div'); d.className='tn-card';
     d.style.width=W+'px'; d.style.height=H+'px'; d.style.marginLeft=(-W/2)+'px'; d.style.marginTop=(-H/2)+'px';
-    const im=new Image(); im.src=src; im.alt='Window project '+(i+1); im.decoding='async'; im.draggable=false; d.appendChild(im);
+    const im=new Image(); im.src=src; im.alt='Window project '+(i+1); im.decoding='async'; im.draggable=false; im.onerror=function(){ d.style.visibility='hidden'; }; d.appendChild(im);
     d._a=i*STEP;
     d.style.transform='rotateY('+d._a+'deg) translateZ('+(-R)+'px)';
     ring.appendChild(d); return d;
@@ -1229,7 +1362,7 @@
   });
   function text(){
     return 'New Quotation Request - NYALKARAN WINDOW ARTS PVT.LTD.\nName: '+val('fName')+'\nPhone: '+val('fPhone')+
-      '\n'+winText()+'\nMessage: '+val('fMsg2');
+      '\n'+winText()+'\nFinish / Colour: '+val('fColor')+'\nMessage: '+val('fMsg2');
   }
   if(wa) wa.addEventListener('click',function(){
     if(!val('fName')||!val('fPhone')){ show('Please fill Name and Phone first.',false); return; }
@@ -1243,7 +1376,7 @@
     window.__lastQuote=nowT;
     var btn=form.querySelector('button[type=submit]'); if(btn){ btn.disabled=true; btn.textContent='Sending...'; }
     var data={ _subject:'New Quotation Request - Website', _template:'table', _captcha:'false',
-      Name:val('fName'), Phone:val('fPhone'), 'Total Windows':String(allWins().length), Windows:winText(), Message:val('fMsg2') };
+      Name:val('fName'), Phone:val('fPhone'), 'Total Windows':String(allWins().length), Windows:winText(), 'Finish / Colour':val('fColor'), Message:val('fMsg2') };
     fetch('https://formsubmit.co/ajax/'+MAIL,{ method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data) })
       .then(function(r){ return r.json(); })
       .then(function(j){
@@ -1272,6 +1405,207 @@
        (c && (k==='u'||k==='s')) ||
        (c && !inField(e.target) && (k==='a'||k==='c'||k==='x'))){ e.preventDefault(); e.stopPropagation(); }
   },true);
+})();
+</script>
+<div class="gx-drawer" id="gxDrawer" role="dialog" aria-modal="true" aria-label="All glass types" aria-hidden="true">
+  <div class="gx-backdrop" data-gx-close></div>
+  <div class="gx-sheet">
+    <div class="gx-sheet-head">
+      <div><div class="gx-sheet-eyebrow" id="gxEyebrow">Glass Options</div><div class="gx-sheet-title" id="gxTitle">All glass &middot; tap any glass to see it</div></div>
+      <div class="gx-tools">
+        <div class="gx-seg" role="tablist" aria-label="View">
+          <button type="button" class="on" id="gxTabRing" role="tab" aria-selected="true">Ring</button>
+          <button type="button" id="gxTabGrid" role="tab" aria-selected="false">Grid</button>
+        </div>
+        <button type="button" class="gx-x" id="gxClose" aria-label="Close">&times;</button>
+      </div>
+    </div>
+    <div class="gx-sheet-body" id="gxBody">
+      <div class="gxr-pane" id="gxRingPane">
+        <div class="gxr-stage" id="gxrStage"><div class="gxr-scene" id="gxrScene"><div class="gxr-ring" id="gxrRing"></div></div></div>
+        <div class="gxr-foot"><span>Drag to explore</span><b id="gxrLabel">&nbsp;</b><span id="gxrCount">23 glass types</span></div>
+      </div>
+      <div class="gxr-pane" id="gxGridPane" hidden></div>
+    </div>
+  </div>
+</div>
+<div class="gx-detail" id="gxDetail" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="gx-backdrop" data-gx-dclose></div>
+  <div class="gx-dcard">
+    <button type="button" class="gx-x" id="gxDClose" aria-label="Close">&times;</button>
+    <img id="gxDImg" alt="" draggable="false">
+    <div class="gx-dinfo">
+      <h3 id="gxDName"></h3>
+      <div id="gxDSpec"></div>
+      <button type="button" class="btn primary" id="gxDQuote">Get quotation for this glass</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var COL=[["glass-01-clear-glass.jpg","Clear Glass"],["glass-02-optimystic-grey-tinted.jpg","Optimystic Grey Tinted"],["glass-03-optimystic-bronze-tinted.jpg","Optimystic Bronze Tinted"],["glass-04-optimystic-true-blue-tinted.jpg","Optimystic True Blue Tinted"],["glass-05-optimystic-reflecta-gold.jpg","Optimystic Reflecta Gold"],["glass-06-optimystic-reflecta-ocean-blue.jpg","Optimystic Reflecta Ocean Blue"],["glass-07-optimystic-reflecta-mozaic.jpg","Optimystic Reflecta Mozaic"],["glass-08-fluted-glass.jpg","Fluted Glass"],["glass-09-hd-blue.jpg","HD Blue"],["glass-10-hd-green.jpg","HD Green"],["glass-11-hd-bronze.jpg","HD Bronze"],["glass-12-hd-grey.jpg","HD Grey"],["glass-13-sun-ban-forest-green.jpg","Sun Ban Forest Green"],["glass-14-sun-ban-sapphire-blue.jpg","Sun Ban Sapphire Blue"],["glass-15-sun-ban-topaz-brown.jpg","Sun Ban Topaz Brown"],["glass-16-sun-ban-black-diamond.jpg","Sun Ban Black Diamond"]];
+  var HD=[["hd-01-hd-blue.jpg","HD Blue"],["hd-02-hd-green.jpg","HD Green"],["hd-03-hd-bronze.jpg","HD Bronze"],["hd-04-hd-grey.jpg","HD Grey"]];
+  var PERF=[["perf-01-dgu-glass.jpg","DGU Glass"],["perf-02-toughened-glass.jpg","Toughened Glass"],["perf-03-laminated-glass.jpg","Laminated Glass"]];
+  var FIN=[["finish-01-pure-white.jpg","Pure White"],["finish-02-off-white.jpg","Off White"],["finish-03-silver-matt.jpg","Silver Matt"],["finish-04-metallic-silver.jpg","Metallic Silver"],["finish-05-cool-grey.jpg","Cool Grey"],["finish-06-light-anodized.jpg","Light Anodized"],["finish-07-pebble-grey.jpg","Pebble Grey"],["finish-08-sand-grey.jpg","Sand Grey"],["finish-09-champagne-grey.jpg","Champagne Grey"],["finish-10-warm-taupe.jpg","Warm Taupe"],["finish-11-medium-grey.jpg","Medium Grey"],["finish-12-brushed-grey.jpg","Brushed Grey"],["finish-13-anodized-grey-01.jpg","Anodized Grey 01"],["finish-14-anodized-grey-02.jpg","Anodized Grey 02"],["finish-15-slate-grey.jpg","Slate Grey"],["finish-16-steel-grey.jpg","Steel Grey"],["finish-17-bronze-grey.jpg","Bronze Grey"],["finish-18-graphite.jpg","Graphite"],["finish-19-charcoal-sand.jpg","Charcoal Sand"],["finish-20-dark-slate.jpg","Dark Slate"],["finish-21-anthracite.jpg","Anthracite"],["finish-22-deep-charcoal.jpg","Deep Charcoal"],["finish-23-jet-black.jpg","Jet Black"],["finish-24-gloss-black.jpg","Gloss Black"]];
+  var SPEC={
+    "HD Blue":{lines:["VLT 27% | Ext Ref 19% | Int Ref 25% | SHGC 0.41","U-Value 4.6 W/m\u00b2K | CRI (Ra) 99"]},
+    "HD Green":{lines:["VLT 35% | Ext Ref 27% | Int Ref 12% | SHGC 0.48","U-Value 4.8 W/m\u00b2K | CRI (Ra) 95"]},
+    "HD Bronze":{lines:["VLT 23% | Ext Ref 13% | Int Ref 2% | SHGC 0.35","U-Value 4.0 W/m\u00b2K | CRI (Ra) 95"]},
+    "HD Grey":{lines:["VLT 19% | Ext Ref 11% | Int Ref 7% | SHGC 0.36","U-Value 4.4 W/m\u00b2K | CRI (Ra) 96"]},
+    "DGU Glass":{head:"Double Glazed Unit (Insulated Glass)",lines:["Structure: 6mm Glass + 12mm Spacer + 6mm Glass","Thermal Insulation | Soundproof | Energy Saving","U-Value: 1.6 W/m\u00b2K | SHGC: 0.38"],tag:"HIGH ENERGY EFFICIENCY",opt:"Double Glazed Unit (DGU)"},
+    "Toughened Glass":{head:"Toughened / Tempered Safety Glass",lines:["Structure: 10mm / 12mm Monolithic Toughened","High Impact Strength | Thermal Resistance | Safe Breakage","4x to 5x Stronger Than Normal Glass"],tag:"HIGH IMPACT RESISTANCE",opt:"Toughened Glass"},
+    "Laminated Glass":{head:"Laminated Safety Glass (PVB Interlayer)",lines:["Structure: 5mm Glass + 0.76mm PVB + 5mm Glass","High Security | Acoustic Dampening | UV Protection","Acoustic Insulation | Safety Grade"],tag:"MAXIMUM SAFETY & PROTECTION",opt:"Laminated Glass"}
+  };
+  var SETS={
+    glass:{eyebrow:'Glass Options', title:'All glass \u00b7 tap any glass to see it', count:'23 glass types', list:COL.concat(HD,PERF),
+      groups:[['Glass collection \u00b7 16 types',COL,false],['HD architectural glass series \u00b7 high performance tinted',HD,false],['High performance architectural glass series',PERF,true]], select:'fGlass', quote:'Get quotation for this glass', note:'Tell us your window size and we will quote this glass for you.'},
+    finish:{eyebrow:'Aluminium Finishes', title:'All finishes \u00b7 tap any colour to see it', count:'24 finishes', list:FIN,
+      groups:[['Anodized grey coating swatches \u00b7 24 finishes',FIN,false]], select:'fColor', quote:'Get quotation in this finish', note:'Architectural aluminium finish. Tell us your window size and we will quote it in this colour.'}
+  };
+  var drawer=document.getElementById('gxDrawer');
+  var detail=document.getElementById('gxDetail'), dImg=document.getElementById('gxDImg'), dName=document.getElementById('gxDName'), dSpec=document.getElementById('gxDSpec'), dQuote=document.getElementById('gxDQuote');
+  var ringPane=document.getElementById('gxRingPane'), gridPane=document.getElementById('gxGridPane'), stage=document.getElementById('gxrStage'), scene=document.getElementById('gxrScene'), ring=document.getElementById('gxrRing'), label=document.getElementById('gxrLabel');
+  var tabRing=document.getElementById('gxTabRing'), tabGrid=document.getElementById('gxTabGrid');
+  var eyebrowEl=document.getElementById('gxEyebrow'), titleEl=document.getElementById('gxTitle'), countEl=document.getElementById('gxrCount');
+  if(!drawer||!ring) return;
+  var cur=null, curKey='', currentName='', lastFocus=null, builtKey='';
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined) e.textContent=txt; return e; }
+
+  // ---------- grid view ----------
+  function buildGrid(set){
+    gridPane.textContent='';
+    set.groups.forEach(function(gr){
+      gridPane.appendChild(el('h3','glass-sub',gr[0]));
+      var g=el('div','glass-grid'+(gr[2]?' three':''));
+      gr[1].forEach(function(it){
+        var b=el('button','gx-card'); b.type='button'; b.setAttribute('aria-label',it[1]);
+        var im=el('img','glass-img'); im.src=it[0]; im.alt=it[1]; im.loading='lazy'; im.decoding='async'; im.draggable=false;
+        var info=el('div','swatch-info'); info.appendChild(el('h4','',it[1]));
+        b.appendChild(im); b.appendChild(info);
+        b.addEventListener('click',function(){ openDetail(it[0],it[1]); });
+        g.appendChild(b);
+      });
+      gridPane.appendChild(g);
+    });
+  }
+
+  // ---------- corridor / tunnel view, keeps turning by itself ----------
+  var ALL=[], cards=[], N=0, STEP=0, R=0, CAM=0, W=380, H=285;
+  var rot=0, vel=0, dragging=false, lastX=0, moved=0, open=false, raf=0, lastT=0, lastIdx=-1, AUTO=-0.02;
+  function buildRing(set){
+    ring.textContent=''; cards=[]; ALL=set.list; N=ALL.length; STEP=360/N; R=Math.round(N*(W+34)/(2*Math.PI)); CAM=Math.round(R*0.22); lastIdx=-1; rot=0; vel=0;
+    ALL.forEach(function(it,i){
+      var d=el('div','gxr-card'); d.setAttribute('data-i',i);
+      d.style.width=W+'px'; d.style.height=H+'px'; d.style.marginLeft=(-W/2)+'px'; d.style.marginTop=(-H/2)+'px';
+      var im=new Image(); im.src=it[0]; im.alt=it[1]; im.decoding='async'; im.draggable=false; im.onerror=function(){ d.style.visibility='hidden'; };
+      d.appendChild(im);
+      d._a=i*STEP; d.style.transform='rotateY('+d._a+'deg) translateZ('+(-R)+'px)';
+      ring.appendChild(d); cards.push(d);
+    });
+  }
+  function fit(){ var k=Math.max(.5,Math.min(1.1,stage.clientWidth/1200)); scene.style.transform='scale('+k+')'; }
+  function render(){
+    ring.style.transform='translateZ('+CAM+'px) rotateY('+rot+'deg)';
+    var best=1e9, bi=0;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i], d=(((c._a+rot)%360)+540)%360-180, ad=Math.abs(d);
+      c.style.opacity= ad>62 ? Math.max(0,1-(ad-62)/22).toFixed(3) : 1;
+      if(ad<best){ best=ad; bi=i; }
+    }
+    if(bi!==lastIdx){ lastIdx=bi; label.textContent=ALL[bi][1]; }
+  }
+  function tick(t){
+    if(!open){ raf=0; return; }
+    var dt=Math.min(50,t-lastT||16); lastT=t;
+    if(!dragging){ rot+=vel*dt; vel*=Math.pow(0.992,dt); if(Math.abs(vel)<0.004) rot+=AUTO*dt; }
+    render(); raf=requestAnimationFrame(tick);
+  }
+  function startRing(){ fit(); open=true; lastT=performance.now(); if(!raf) raf=requestAnimationFrame(tick); }
+  function stopRing(){ open=false; }
+  stage.addEventListener('pointerdown',function(e){ dragging=true; moved=0; lastX=e.clientX; vel=0; stage.classList.add('drag'); try{ stage.setPointerCapture(e.pointerId); }catch(x){} });
+  stage.addEventListener('pointermove',function(e){ if(!dragging) return; var dx=e.clientX-lastX; lastX=e.clientX; moved+=Math.abs(dx); rot+=dx*0.25; vel=dx*0.25/16; });
+  function endDrag(e){
+    if(!dragging) return; dragging=false; stage.classList.remove('drag');
+    if(moved<7){
+      var hit=null, bestA=1e9, px=e.clientX, py=e.clientY;
+      for(var q=0;q<cards.length;q++){
+        var cc=cards[q]; if(parseFloat(cc.style.opacity||1)<0.5) continue;
+        var r=cc.getBoundingClientRect(), tol=14;
+        if(px>=r.left-tol&&px<=r.right+tol&&py>=r.top-tol&&py<=r.bottom+tol){
+          var dd=(((cc._a+rot)%360)+540)%360-180, aa=Math.abs(dd);
+          if(aa<bestA){ bestA=aa; hit=cc; }
+        }
+      }
+      if(hit){ var it=ALL[+hit.getAttribute('data-i')]; openDetail(it[0],it[1]); }
+    }
+  }
+  stage.addEventListener('pointerup',endDrag);
+  stage.addEventListener('pointercancel',function(){ dragging=false; stage.classList.remove('drag'); });
+  addEventListener('resize',function(){ if(open) fit(); });
+
+  function setTab(r){
+    ringPane.hidden=!r; gridPane.hidden=r;
+    tabRing.classList.toggle('on',r); tabGrid.classList.toggle('on',!r);
+    tabRing.setAttribute('aria-selected',r); tabGrid.setAttribute('aria-selected',!r);
+    if(r) startRing(); else stopRing();
+    document.getElementById('gxBody').scrollTop=0;
+  }
+  tabRing.addEventListener('click',function(){ setTab(true); });
+  tabGrid.addEventListener('click',function(){ setTab(false); });
+
+  // ---------- open / close ----------
+  function lock(on){ document.documentElement.classList.toggle('gx-lock',on); }
+  function openExplorer(key,btn){
+    var set=SETS[key]; if(!set) return;
+    if(builtKey!==key){ cur=set; curKey=key; builtKey=key; buildGrid(set); buildRing(set); }
+    eyebrowEl.textContent=set.eyebrow; titleEl.textContent=set.title; countEl.textContent=set.count; dQuote.textContent=set.quote;
+    lastFocus=btn||document.activeElement; drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); lock(true);
+    setTab(true);
+    setTimeout(function(){ var c=document.getElementById('gxClose'); if(c) c.focus(); },60);
+  }
+  function closeDrawer(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); lock(false); stopRing(); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+  function openDetail(src,name){
+    currentName=name; dImg.src=src; dImg.alt=name; dName.textContent=name; dSpec.textContent='';
+    var sp=SPEC[name];
+    if(sp && curKey==='glass'){
+      if(sp.head) dSpec.appendChild(el('p','gx-dhead',sp.head));
+      sp.lines.forEach(function(l){ dSpec.appendChild(el('p','gx-dline',l)); });
+      if(sp.tag) dSpec.appendChild(el('p','gx-dtag',sp.tag));
+    } else { dSpec.appendChild(el('p','gx-dline',cur.note)); }
+    detail.classList.add('open'); detail.setAttribute('aria-hidden','false');
+  }
+  function closeDetail(){ detail.classList.remove('open'); detail.setAttribute('aria-hidden','true'); }
+  var mg=document.getElementById('gxMore'), mf=document.getElementById('fxMore');
+  if(mg) mg.addEventListener('click',function(){ openExplorer('glass',mg); });
+  if(mf) mf.addEventListener('click',function(){ openExplorer('finish',mf); });
+  document.getElementById('gxClose').addEventListener('click',closeDrawer);
+  drawer.querySelector('[data-gx-close]').addEventListener('click',closeDrawer);
+  document.getElementById('gxDClose').addEventListener('click',closeDetail);
+  detail.querySelector('[data-gx-dclose]').addEventListener('click',closeDetail);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ if(detail.classList.contains('open')) closeDetail(); else if(drawer.classList.contains('open')) closeDrawer(); }
+  });
+  dQuote.addEventListener('click',function(){
+    var sel=document.getElementById(cur.select), sp=SPEC[currentName], want=(curKey==='glass'&&sp&&sp.opt)||currentName;
+    if(sel){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text===want){ sel.selectedIndex=i; break; } } }
+    closeDetail(); closeDrawer();
+    var c=document.getElementById('contact'); if(c) setTimeout(function(){ c.scrollIntoView({behavior:'smooth'}); },200);
+  });
+
+  // ---------- sliders (drag with mouse, swipe / scroll natively) ----------
+  var down=null, sx=0, sLeft=0;
+  [].forEach.call(document.querySelectorAll('.gx-slider'),function(sl){
+    sl.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse') return; down=sl; sx=e.clientX; sLeft=sl.scrollLeft; sl.classList.add('drag'); });
+    sl.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') sl.scrollBy({left:320,behavior:'smooth'}); if(e.key==='ArrowLeft') sl.scrollBy({left:-320,behavior:'smooth'}); });
+  });
+  window.addEventListener('pointermove',function(e){ if(down) down.scrollLeft=sLeft-(e.clientX-sx); });
+  window.addEventListener('pointerup',function(){ if(down){ down.classList.remove('drag'); down=null; } });
+  [].forEach.call(document.querySelectorAll('.gx-rise'),function(rise){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ rise.classList.add('in'); io.disconnect(); } }); },{threshold:0.15});
+      io.observe(rise);
+    } else { rise.classList.add('in'); }
+  });
 })();
 </script>
 </body>
