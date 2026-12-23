@@ -516,6 +516,17 @@
 <style>
   #fxSlider .gx-track{padding-right:0; margin:0 auto;}
 </style>
+<style>
+  .cnc-band{display:flex; align-items:center; gap:28px; margin-top:20px; padding:30px 34px; background:linear-gradient(110deg,#1C252C 0%,#25353F 100%); border:1px solid #364B55; border-left:3px solid #E08A3C; color:#FFFFFF; box-shadow:0 14px 40px rgba(28,37,44,.22);}
+  .cnc-mark{flex:0 0 auto; width:86px; height:86px; display:flex; align-items:center; justify-content:center; border:1px solid #8FB0C4; color:#8FB0C4; font-family:'JetBrains Mono',monospace; font-size:22px; letter-spacing:.12em;}
+  .cnc-text h3{font-size:clamp(19px,2.2vw,26px); font-weight:600; color:#FFFFFF;}
+  .cnc-text p{margin-top:8px; font-size:14.5px; line-height:1.65; color:#C4D1D9; max-width:760px;}
+  @media (max-width:760px){ .cnc-band{flex-direction:column; align-items:flex-start; gap:16px; padding:24px 22px;} .cnc-mark{width:64px; height:64px; font-size:17px;} }
+</style>
+<style>
+  .gxr-ring.round .gxr-card{backface-visibility:visible; -webkit-backface-visibility:visible; border-radius:14px;}
+  .gxr-ring.round .gxr-card img{border-radius:14px;}
+</style>
 </head>
 <body>
 <div id="splash">
@@ -568,6 +579,7 @@
       <div class="hero-stats">
         <div><b>18+</b><span>Years of Experience</span></div>
         <div><b>45+</b><span>Available Sizes</span></div>
+        <div><b>All Work</b><span>on CNC Machines</span></div>
       </div>
     </div>
   </div>
@@ -586,7 +598,14 @@
       <div class="feat-card"><div class="num">03</div><h3>Interlock weather seal</h3><p>Matched interlock profiles close the gap between shutters against wind-driven rain and dust.</p></div>
       <div class="feat-card"><div class="num">04</div><h3>Multiple finish options</h3><p>Satin silver, sky blue, matte black or powder-coated white — consistent finish across every extrusion.</p></div>
       <div class="feat-card"><div class="num">05</div><h3>Multi-point locking handle</h3><p>The handle stile locks into the frame at height, resisting flex on taller shutters.</p></div>
-      <div class="feat-card"><div class="num">06</div><h3>Cut to stock length</h3><p>Fabricated from 12, 15 or 16 ft extrusion stock with minimal offcut waste per window.</p></div>
+      <div class="feat-card"><div class="num">06</div><h3>Cut to stock length</h3><p>Fabricated from multi size extrusion stock with minimal offcut waste per window.</p></div>
+    </div>
+    <div class="cnc-band">
+      <div class="cnc-mark" aria-hidden="true">CNC</div>
+      <div class="cnc-text">
+        <h3>All work is done on CNC machines</h3>
+        <p>Every profile is cut, drilled and routed on CNC machines &mdash; exact sizes, clean joints and the same quality on every window we make.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1414,7 +1433,8 @@
       <div><div class="gx-sheet-eyebrow" id="gxEyebrow">Glass Options</div><div class="gx-sheet-title" id="gxTitle">All glass &middot; tap any glass to see it</div></div>
       <div class="gx-tools">
         <div class="gx-seg" role="tablist" aria-label="View">
-          <button type="button" class="on" id="gxTabRing" role="tab" aria-selected="true">Ring</button>
+          <button type="button" class="on" id="gxTabRing" role="tab" aria-selected="true">Corridor</button>
+          <button type="button" id="gxTabRound" role="tab" aria-selected="false">Round</button>
           <button type="button" id="gxTabGrid" role="tab" aria-selected="false">Grid</button>
         </div>
         <button type="button" class="gx-x" id="gxClose" aria-label="Close">&times;</button>
@@ -1465,7 +1485,7 @@
   var drawer=document.getElementById('gxDrawer');
   var detail=document.getElementById('gxDetail'), dImg=document.getElementById('gxDImg'), dName=document.getElementById('gxDName'), dSpec=document.getElementById('gxDSpec'), dQuote=document.getElementById('gxDQuote');
   var ringPane=document.getElementById('gxRingPane'), gridPane=document.getElementById('gxGridPane'), stage=document.getElementById('gxrStage'), scene=document.getElementById('gxrScene'), ring=document.getElementById('gxrRing'), label=document.getElementById('gxrLabel');
-  var tabRing=document.getElementById('gxTabRing'), tabGrid=document.getElementById('gxTabGrid');
+  var tabRing=document.getElementById('gxTabRing'), tabRound=document.getElementById('gxTabRound'), tabGrid=document.getElementById('gxTabGrid');
   var eyebrowEl=document.getElementById('gxEyebrow'), titleEl=document.getElementById('gxTitle'), countEl=document.getElementById('gxrCount');
   if(!drawer||!ring) return;
   var cur=null, curKey='', currentName='', lastFocus=null, builtKey='';
@@ -1490,26 +1510,30 @@
   }
 
   // ---------- corridor / tunnel view, keeps turning by itself ----------
-  var ALL=[], cards=[], N=0, STEP=0, R=0, CAM=0, W=380, H=285;
+  var ALL=[], cards=[], N=0, STEP=0, R=0, CAM=0, W=380, H=285, mode='corridor';
   var rot=0, vel=0, dragging=false, lastX=0, moved=0, open=false, raf=0, lastT=0, lastIdx=-1, AUTO=-0.02;
   function buildRing(set){
-    ring.textContent=''; cards=[]; ALL=set.list; N=ALL.length; STEP=360/N; R=Math.round(N*(W+34)/(2*Math.PI)); CAM=Math.round(R*0.22); lastIdx=-1; rot=0; vel=0;
+    ring.textContent=''; cards=[]; ALL=set.list; N=ALL.length; STEP=360/N; lastIdx=-1; vel=0;
+    if(mode==='round'){ W=190; H=143; R=Math.round(N*(W+26)/(2*Math.PI)); CAM=0; scene.style.perspective='1500px'; ring.classList.add('round'); }
+    else { W=380; H=285; R=Math.round(N*(W+34)/(2*Math.PI)); CAM=Math.round(R*0.22); scene.style.perspective='900px'; ring.classList.remove('round'); }
     ALL.forEach(function(it,i){
       var d=el('div','gxr-card'); d.setAttribute('data-i',i);
       d.style.width=W+'px'; d.style.height=H+'px'; d.style.marginLeft=(-W/2)+'px'; d.style.marginTop=(-H/2)+'px';
       var im=new Image(); im.src=it[0]; im.alt=it[1]; im.decoding='async'; im.draggable=false; im.onerror=function(){ d.style.visibility='hidden'; };
       d.appendChild(im);
-      d._a=i*STEP; d.style.transform='rotateY('+d._a+'deg) translateZ('+(-R)+'px)';
+      d._a=i*STEP; d.style.transform='rotateY('+d._a+'deg) translateZ('+(mode==='round'?R:-R)+'px)';
       ring.appendChild(d); cards.push(d);
     });
   }
-  function fit(){ var k=Math.max(.5,Math.min(1.1,stage.clientWidth/1200)); scene.style.transform='scale('+k+')'; }
+  function fit(){ var k=Math.max(.5,Math.min(1.1,stage.clientWidth/1200)); if(mode==='round') k=Math.max(.46,Math.min(1,stage.clientWidth/1180))*0.92; scene.style.transform='scale('+k+')'; }
   function render(){
-    ring.style.transform='translateZ('+CAM+'px) rotateY('+rot+'deg)';
+    var rd=(mode==='round');
+    ring.style.transform= rd ? 'translateY(-46px) translateZ('+(-(R+300))+'px) rotateX(-18deg) rotateY('+rot+'deg)' : 'translateZ('+CAM+'px) rotateY('+rot+'deg)';
     var best=1e9, bi=0;
     for(var i=0;i<cards.length;i++){
       var c=cards[i], d=(((c._a+rot)%360)+540)%360-180, ad=Math.abs(d);
-      c.style.opacity= ad>62 ? Math.max(0,1-(ad-62)/22).toFixed(3) : 1;
+      if(rd) c.style.opacity=(0.38+0.62*(1+Math.cos(d*Math.PI/180))/2).toFixed(3);
+      else c.style.opacity= ad>62 ? Math.max(0,1-(ad-62)/22).toFixed(3) : 1;
       if(ad<best){ best=ad; bi=i; }
     }
     if(bi!==lastIdx){ lastIdx=bi; label.textContent=ALL[bi][1]; }
@@ -1529,7 +1553,7 @@
     if(moved<7){
       var hit=null, bestA=1e9, px=e.clientX, py=e.clientY;
       for(var q=0;q<cards.length;q++){
-        var cc=cards[q]; if(parseFloat(cc.style.opacity||1)<0.5) continue;
+        var cc=cards[q]; if(mode==='corridor' && parseFloat(cc.style.opacity||1)<0.5) continue; if(mode==='round' && Math.abs((((cc._a+rot)%360)+540)%360-180)>100) continue;
         var r=cc.getBoundingClientRect(), tol=14;
         if(px>=r.left-tol&&px<=r.right+tol&&py>=r.top-tol&&py<=r.bottom+tol){
           var dd=(((cc._a+rot)%360)+540)%360-180, aa=Math.abs(dd);
@@ -1543,15 +1567,17 @@
   stage.addEventListener('pointercancel',function(){ dragging=false; stage.classList.remove('drag'); });
   addEventListener('resize',function(){ if(open) fit(); });
 
-  function setTab(r){
-    ringPane.hidden=!r; gridPane.hidden=r;
-    tabRing.classList.toggle('on',r); tabGrid.classList.toggle('on',!r);
-    tabRing.setAttribute('aria-selected',r); tabGrid.setAttribute('aria-selected',!r);
-    if(r) startRing(); else stopRing();
+  function setTab(v){
+    var showRing=(v!=='grid');
+    if(showRing && v!==mode){ mode=v; if(cur) buildRing(cur); }
+    ringPane.hidden=!showRing; gridPane.hidden=showRing;
+    [[tabRing,'corridor'],[tabRound,'round'],[tabGrid,'grid']].forEach(function(p){ if(!p[0]) return; var on=(p[1]===v); p[0].classList.toggle('on',on); p[0].setAttribute('aria-selected',on); });
+    if(showRing) startRing(); else stopRing();
     document.getElementById('gxBody').scrollTop=0;
   }
-  tabRing.addEventListener('click',function(){ setTab(true); });
-  tabGrid.addEventListener('click',function(){ setTab(false); });
+  tabRing.addEventListener('click',function(){ setTab('corridor'); });
+  if(tabRound) tabRound.addEventListener('click',function(){ setTab('round'); });
+  tabGrid.addEventListener('click',function(){ setTab('grid'); });
 
   // ---------- open / close ----------
   function lock(on){ document.documentElement.classList.toggle('gx-lock',on); }
@@ -1560,7 +1586,7 @@
     if(builtKey!==key){ cur=set; curKey=key; builtKey=key; buildGrid(set); buildRing(set); }
     eyebrowEl.textContent=set.eyebrow; titleEl.textContent=set.title; countEl.textContent=set.count; dQuote.textContent=set.quote;
     lastFocus=btn||document.activeElement; drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); lock(true);
-    setTab(true);
+    setTab(mode);
     setTimeout(function(){ var c=document.getElementById('gxClose'); if(c) c.focus(); },60);
   }
   function closeDrawer(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); lock(false); stopRing(); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
