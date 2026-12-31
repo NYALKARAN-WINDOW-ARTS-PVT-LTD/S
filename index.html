@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>NYALKARAN WINDOW ARTS PVT.LTD. —  Sliding Window Systems</title>
+<title>NYALKARAN WINDOW ARTS PVT.LTD. — 2-Track Sliding Window Systems</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -1797,7 +1797,7 @@
 <style>
   /* ring: 3 smooth slides */
   html{scroll-snap-type:y proximity;}
-  .tn-snap{position:absolute; left:0; width:1px; height:1px; scroll-snap-align:start; pointer-events:none;}
+  .tn-snap{position:absolute; left:0; width:1px; height:1px; scroll-snap-align:start; scroll-margin-top:-84px; pointer-events:none;}
   .tn-dots{position:absolute; left:0; right:0; bottom:62px; display:flex; justify-content:center; gap:10px; z-index:3;}
   .tn-dots button{width:34px; height:3px; padding:0; border:none; background:rgba(40,50,62,.22); cursor:pointer; transition:background .5s ease, width .5s ease;}
   .tn-dots button.on{background:#1C252C; width:54px;}
@@ -1813,6 +1813,8 @@
     return Math.round(p*2);
   }
   function paint(){ var k=idx(); for(var i=0;i<dots.length;i++) dots[i].classList.toggle('on',i===k); }
+  var box=document.getElementById('tnDots');
+  ['pointerdown','pointerup','pointermove'].forEach(function(t){ box.addEventListener(t,function(e){ e.stopPropagation(); }); });
   [].forEach.call(dots,function(b,i){
     b.addEventListener('click',function(){ window.scrollTo({top:top()+i*window.innerHeight, behavior:'smooth'}); });
   });
