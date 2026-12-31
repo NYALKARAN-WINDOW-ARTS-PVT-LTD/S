@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>NYALKARAN WINDOW ARTS PVT.LTD. — 2-Track Sliding Window Systems</title>
+<title>NYALKARAN WINDOW ARTS PVT.LTD. —  Sliding Window Systems</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -700,8 +700,10 @@
   <div class="tn-wrap" id="tnWrap">
     <div class="tn-stage" id="tnStage">
       <div class="tn-scene"><div class="tn-ring" id="tnRing"></div></div>
-      <div class="tn-hint">Scroll or drag to explore</div>
+      <div class="tn-dots" id="tnDots" aria-label="Slides"><button type="button" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button></div>
+      <div class="tn-hint">Slide to More Explore</div>
     </div>
+    <i class="tn-snap" style="top:0"></i><i class="tn-snap" style="top:100vh"></i><i class="tn-snap" style="top:200vh"></i>
   </div>
 </section>
 
@@ -1293,7 +1295,7 @@
 </style>
 <style>
   #tunnel{background:radial-gradient(ellipse at 50% 50%, #ffffff 0%, #f6f6f4 60%, #ebebe7 100%);}
-  .tn-wrap{height:520vh; position:relative;}
+  .tn-wrap{height:300vh; position:relative;}
   .tn-stage{position:sticky; top:0; height:100vh; height:100svh; min-height:560px; overflow:hidden; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none;}
   .tn-stage.drag{cursor:grabbing;}
   .tn-scene{position:absolute; inset:0; perspective:1000px; perspective-origin:50% 50%;}
@@ -1632,6 +1634,189 @@
       io.observe(rise);
     } else { rise.classList.add('in'); }
   });
+})();
+</script>
+<style>
+  /* ===== MINIMAL: flat colours, hairlines, no shadows, no glass, lots of space ===== */
+  html, body{background:#FFFFFF !important;}
+  section{padding:140px 0;}
+  @media (max-width:760px){ section{padding:84px 0;} }
+  #features{background:#FFFFFF;} #showreel{background:#F6F7F8;} #profiles{background:#FFFFFF;} #tunnel{background:#F6F7F8;} #projects{background:#FFFFFF;}
+  #components, #glass, #installation, #gallery, #contact{background:#111518;}
+  #living-preview{background:#0B0E10 !important;}
+  footer{background:#111518; border-top:none; color:#8D99A3;}
+  #features, #showreel, #profiles, #tunnel, #projects{--bg:#FFFFFF; --panel:#FFFFFF; --panel-2:#F6F7F8; --line:#E3E6E8; --bronze:#4A5560; --text-dim:#5E6A74;}
+  #components, #glass, #installation, #gallery, #contact, footer{--bg:#111518; --panel:#171C20; --panel-2:#1D2328; --line:#2A3138; --bronze:#9AA7B1; --text-dim:#8D99A3;}
+
+  /* headings: plain solid text */
+  #features .section-head h2, #components .section-head h2, #showreel .section-head h2, #glass .section-head h2, #profiles .section-head h2, #installation .section-head h2, #tunnel .section-head h2, #gallery .section-head h2, #projects .section-head h2, #contact .section-head h2{background:none !important; -webkit-background-clip:border-box !important; background-clip:border-box !important; -webkit-text-fill-color:currentColor; color:var(--text) !important; font-weight:600; letter-spacing:-.01em;}
+  .eyebrow{color:var(--text-dim) !important;}
+  .eyebrow::before{background:currentColor !important; opacity:.45;}
+  #page-progress{background:#1C252C !important; height:2px;}
+
+  /* no shadows, no glass blur, no rounded corners on content */
+  section *, footer *, .gx-sheet *, .cnc-band{box-shadow:none !important;}
+  #nav, form input, form select, form textarea, .feat-card, .comp-card, .swatch-card, .contact-info .item{-webkit-backdrop-filter:none !important; backdrop-filter:none !important;}
+  #nav, #nav.scrolled{background:#0E1113 !important; border-bottom:1px solid #1E2428;}
+
+  /* cards: flat with one hairline */
+  .feat-grid, .comp-grid{gap:0; border:1px solid var(--line); background:transparent !important;}
+  .feat-card, .comp-card{background:transparent !important; border:none !important; border-right:1px solid var(--line) !important; border-bottom:1px solid var(--line) !important; margin:0 -1px -1px 0;}
+  .swatch-card, .glass-card{background:var(--panel) !important; border:1px solid var(--line) !important;}
+  #glass .swatch-card, #contact .contact-info .item{background:transparent !important;}
+  .contact-info .item{border:none !important;}
+  .feat-card:hover, .comp-card:hover, .swatch-card:hover{background:var(--panel-2) !important; background-image:none !important;}
+  form input, form select, form textarea{background:transparent !important; border:none !important; border-bottom:1px solid var(--line) !important; border-radius:0 !important;}
+  #contact form input, #contact form select, #contact form textarea{background:transparent !important; border-color:var(--line) !important;}
+
+  /* buttons: simple outline, solid when primary */
+  .btn{background:transparent; border:1px solid currentColor; color:var(--al-1); border-radius:0;}
+  .btn:hover{background:var(--al-1); color:var(--btn-inv); border-color:var(--al-1);}
+  .btn.primary, .btn.primary:hover{background:var(--al-1); color:var(--btn-inv); border-color:var(--al-1);}
+  .btn.primary:hover{opacity:.86;}
+  #nav .btn.primary{background:#FFFFFF; color:#0E1113; border-color:#FFFFFF;}
+  .gx-more{border-color:var(--al-1); color:var(--al-1);}
+  .gx-more i{animation:none;}
+  .gx-slide{box-shadow:none !important; border:1px solid var(--line); border-radius:0;}
+  .eyebrow, .gx-hint{opacity:.9;}
+
+  /* CNC band: flat */
+  .cnc-band{background:#111518; border:1px solid #2A3138; border-left:1px solid #2A3138;}
+  .cnc-mark{border-color:#9AA7B1; color:#9AA7B1;}
+
+  /* More Explore panel: flat white */
+  .gx-sheet{background:#FFFFFF !important; border-top:1px solid #E3E6E8; border-radius:0;}
+  .gx-card{background:#FFFFFF; border:1px solid #E3E6E8;}
+  .gxr-card{box-shadow:none !important; border:1px solid #E3E6E8;}
+  .gx-dcard{box-shadow:none; border:1px solid #2A3138;}
+  #nav, #nav.scrolled{box-shadow:none !important;}
+  .btn.primary{background-image:none !important;}
+</style>
+<style>
+  .gal-tile:has(img), .gx-slide, .proj-card{cursor:zoom-in;}
+  .iv{position:fixed; inset:0; z-index:520; display:none; align-items:center; justify-content:center; background:rgba(8,10,12,.96);}
+  .iv.open{display:flex;}
+  .iv-fig{margin:0; max-width:92vw; max-height:88vh; display:flex; flex-direction:column; align-items:center; gap:12px;}
+  .iv-fig img{max-width:92vw; max-height:80vh; object-fit:contain; display:block; background:#0B0E10; -webkit-user-drag:none; user-select:none;}
+  .iv-fig figcaption{color:#C9D3DA; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.06em; text-align:center; max-width:80vw;}
+  .iv-x{position:absolute; top:18px; right:18px; width:44px; height:44px; background:transparent; border:1px solid #3A444C; color:#fff; font-size:26px; line-height:1; cursor:pointer;}
+  .iv-nav{position:absolute; top:50%; transform:translateY(-50%); width:48px; height:64px; background:transparent; border:1px solid #3A444C; color:#fff; font-size:34px; line-height:1; cursor:pointer;}
+  .iv-prev{left:18px;} .iv-next{right:18px;}
+  .iv.single .iv-nav{display:none;}
+  .iv-x:hover, .iv-nav:hover{background:#fff; color:#0B0E10;}
+  .iv-count{position:absolute; bottom:18px; left:0; right:0; text-align:center; color:#8D99A3; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em;}
+  @media (max-width:760px){ .iv-nav{width:40px; height:54px; font-size:28px;} .iv-prev{left:8px;} .iv-next{right:8px;} }
+</style>
+<div class="iv" id="imgViewer" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button type="button" class="iv-x" id="ivClose" aria-label="Close">&times;</button>
+  <button type="button" class="iv-nav iv-prev" id="ivPrev" aria-label="Previous">&#8249;</button>
+  <button type="button" class="iv-nav iv-next" id="ivNext" aria-label="Next">&#8250;</button>
+  <figure class="iv-fig"><img id="ivImg" alt="" draggable="false"><figcaption id="ivCap"></figcaption></figure>
+  <div class="iv-count" id="ivCount"></div>
+</div>
+<script>
+(function(){
+  var v=document.getElementById('imgViewer'), im=document.getElementById('ivImg'), cap=document.getElementById('ivCap'), cnt=document.getElementById('ivCount');
+  if(!v) return;
+  var list=[], idx=0, lastFocus=null;
+  function show(){
+    var it=list[idx]; if(!it) return;
+    im.src=it.src; im.alt=it.cap||''; cap.textContent=it.cap||'';
+    cnt.textContent=list.length>1 ? (idx+1)+' / '+list.length : '';
+    v.classList.toggle('single',list.length<2);
+  }
+  function open(items,i){
+    list=items; idx=i; lastFocus=document.activeElement; show();
+    v.classList.add('open'); v.setAttribute('aria-hidden','false'); document.documentElement.classList.add('gx-lock');
+    document.getElementById('ivClose').focus();
+  }
+  function close(){
+    v.classList.remove('open'); v.setAttribute('aria-hidden','true');
+    var other=document.querySelector('.gx-drawer.open, .proj-lightbox.open'); if(!other) document.documentElement.classList.remove('gx-lock');
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  function step(d){ if(list.length<2) return; idx=(idx+d+list.length)%list.length; show(); }
+  document.getElementById('ivClose').addEventListener('click',close);
+  document.getElementById('ivPrev').addEventListener('click',function(){ step(-1); });
+  document.getElementById('ivNext').addEventListener('click',function(){ step(1); });
+  v.addEventListener('click',function(e){ if(e.target===v||e.target.classList.contains('iv-fig')) close(); });
+  document.addEventListener('keydown',function(e){
+    if(!v.classList.contains('open')) return;
+    if(e.key==='Escape'){ e.stopImmediatePropagation(); close(); }
+    else if(e.key==='ArrowRight') step(1); else if(e.key==='ArrowLeft') step(-1);
+  },true);
+  var sx=0;
+  v.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+  v.addEventListener('touchend',function(e){ var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) step(dx<0?1:-1); },{passive:true});
+
+  // ignore clicks that were really drags
+  var px=0, py=0;
+  document.addEventListener('pointerdown',function(e){ px=e.clientX; py=e.clientY; },true);
+  function wasDrag(e){ return Math.hypot(e.clientX-px,e.clientY-py)>6; }
+
+  function itemsFrom(nodes){
+    return [].map.call(nodes,function(n){
+      var img=n.tagName==='IMG'?n:n.querySelector('img'), c=n.querySelector&&n.querySelector('.cap');
+      return {src:img.currentSrc||img.src, cap:(c&&c.textContent.trim())||img.alt||''};
+    });
+  }
+  document.addEventListener('click',function(e){
+    if(wasDrag(e)) return;
+    // gallery tiles
+    var tile=e.target.closest('.gal-tile');
+    if(tile && tile.querySelector('img')){
+      var tiles=[].filter.call(document.querySelectorAll('.gal-tile'),function(t){ return t.querySelector('img'); });
+      open(itemsFrom(tiles),tiles.indexOf(tile)); return;
+    }
+    // poster images in the Glass / Finish sliders
+    var slide=e.target.closest('.gx-slide');
+    if(slide){
+      var all=slide.parentNode.querySelectorAll('.gx-slide img');
+      open(itemsFrom(all),[].indexOf.call(all,slide.querySelector('img'))); return;
+    }
+  });
+  // 3D ring photos: open on a tap (not on a drag)
+  var tn=document.getElementById('tnStage');
+  if(tn){
+    tn.addEventListener('pointerup',function(e){
+      if(wasDrag(e)) return;
+      var best=null, bw=0;
+      [].forEach.call(tn.querySelectorAll('.tn-card'),function(c){
+        if(c.style.visibility==='hidden'||parseFloat(c.style.opacity||1)<0.5) return;
+        var r=c.getBoundingClientRect();
+        if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&r.width>bw){ bw=r.width; best=c; }
+      });
+      if(best){
+        var cs=[].filter.call(tn.querySelectorAll('.tn-card'),function(c){ return c.style.visibility!=='hidden'; });
+        open(itemsFrom(cs),cs.indexOf(best));
+      }
+    });
+  }
+})();
+</script>
+<style>
+  /* ring: 3 smooth slides */
+  html{scroll-snap-type:y proximity;}
+  .tn-snap{position:absolute; left:0; width:1px; height:1px; scroll-snap-align:start; pointer-events:none;}
+  .tn-dots{position:absolute; left:0; right:0; bottom:62px; display:flex; justify-content:center; gap:10px; z-index:3;}
+  .tn-dots button{width:34px; height:3px; padding:0; border:none; background:rgba(40,50,62,.22); cursor:pointer; transition:background .5s ease, width .5s ease;}
+  .tn-dots button.on{background:#1C252C; width:54px;}
+  .tn-hint{bottom:28px;}
+</style>
+<script>
+(function(){
+  var wrap=document.getElementById('tnWrap'), dots=document.querySelectorAll('#tnDots button');
+  if(!wrap||!dots.length) return;
+  function top(){ return wrap.getBoundingClientRect().top+window.pageYOffset; }
+  function idx(){
+    var max=wrap.offsetHeight-window.innerHeight, p=Math.min(1,Math.max(0,(window.pageYOffset-top())/max));
+    return Math.round(p*2);
+  }
+  function paint(){ var k=idx(); for(var i=0;i<dots.length;i++) dots[i].classList.toggle('on',i===k); }
+  [].forEach.call(dots,function(b,i){
+    b.addEventListener('click',function(){ window.scrollTo({top:top()+i*window.innerHeight, behavior:'smooth'}); });
+  });
+  window.addEventListener('scroll',paint,{passive:true}); window.addEventListener('resize',paint); paint();
 })();
 </script>
 </body>
